@@ -646,7 +646,7 @@ triggerall = command != "holddown"
 trigger1 = statetype = S
 trigger1 = ctrl
 trigger2 = (stateno = 200) && time > 5
-trigger3 = (stateno = 230) && time > 6
+trigger3 = (stateno = 230) && time > 19
 
 ;---------------------------------------------------------------------------
 ;Stand Light Kick
@@ -658,7 +658,7 @@ triggerall = command != "holddown"
 trigger1 = statetype = S
 trigger1 = ctrl
 trigger2 = (stateno = 200) && time > 7
-trigger3 = (stateno = 230) && time > 9
+trigger3 = (stateno = 230) && time > 19
 
 ;---------------------------------------------------------------------------
 ;Standing Strong Kick
@@ -670,7 +670,7 @@ triggerall = command != "holddown"
 trigger1 = statetype = S
 trigger1 = ctrl
 trigger2 = (stateno = 200) && time > 5
-trigger3 = (stateno = 230) && time > 6
+trigger3 = (stateno = 230) && time > 19
 
 ;---------------------------------------------------------------------------
 ;Taunt

@@ -391,30 +391,49 @@ velset = 0,0
 anim = 230
 sprpriority = 2
 
-[State 230, 1]
+; Light kick = throws a hamburger (anim 230 = sprites 2000,0-7).
+; The burger leaves the hand on AnimElem 8 (first frame with the hand empty).
+[State 230, Snd]
 type = PlaySnd
-trigger1 = Time = 2
+trigger1 = AnimElem = 8
 value = 0, 1
 
-[State 230, 2]
-type = HitDef
-trigger1 = Time = 0
-attr = S, NA
-animtype  = Medium
-damage    = 26
+[State 230, Burger]
+type = Projectile
+trigger1 = AnimElem = 8
+;trigger1 = NumProj = 0      ;<- uncomment to allow only 1 burger on screen
+projID = 1500
+projanim = 1510
+projhitanim = 1520
+projremoveanim = 1520
+projremove = 1
+projremovetime = -1
+projhits = 1
+velocity = 22, 0            ;speed: 14 = slow, 22 = medium, 32 = fast
+offset = 100, -173          ;spawn point (the hand), relative to the player
+projsprpriority = 3
+projedgebound = 40
+projstagebound = 40
+; --- HitDef part ---
+attr = S, NP
+animtype = Medium
+damage = 30, 3              ;damage / guard damage
+hitflag = MAF
 guardflag = MA
-pausetime = 12,12
+pausetime = 0, 8
 sparkno = 0
-sparkxy = -40,-148
-hitsound   = 5,1
-guardsound = 6,0
-ground.type = Low
-ground.slidetime = 12
-ground.hittime  = 14
-ground.velocity = -20
-air.velocity = -10,-14
+sparkxy = 0, 0
+hitsound = 5, 1
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 12
+ground.velocity = -12
+air.velocity = -8,-10
+airguard.velocity = -7,-3
+getpower = 15, 8
 
-[State 230, 3]
+[State 230, End]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
