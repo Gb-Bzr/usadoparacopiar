@@ -1,0 +1,16 @@
+{
+  "playtime": 299.69,
+  "modes": {
+    "training": {
+      "playtime": 0,
+      "clear": 0
+    },
+    "versus": {
+      "playtime": 299.69,
+      "clear": 1,
+      "clearcount": {
+        "kfm": 1
+      }
+    }
+  }
+}
