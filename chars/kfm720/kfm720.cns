@@ -3459,6 +3459,191 @@ ctrl = 1
 
 
 ;---------------------------------------------------------------------------
+; Kung Fu Tornado (hyper) - x+a, uses 1 power bar
+; Three states:
+;   3100 = wind-up + punch (spends the bar)
+;   3110 = tornado chasing the opponent, repeated hits for 4 seconds
+;   3120 = finishing hit + recovery
+; MUGEN runs at 60 ticks per second, so 4 seconds = 240 ticks.
+; Tuning (search for the "TUNE" tags): damage per hit, hit interval,
+; tornado speed, duration.
+;---------------------------------------------------------------------------
+[Statedef 3100]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+velset = 0,0
+anim = 3100
+ctrl = 0
+sprpriority = 2
+
+[State 3100, Super pause]
+type = SuperPause
+trigger1 = Time = 0
+pos = 0, -240
+anim = 100
+sound = 20, 0
+poweradd = -1000
+
+[State 3100, Invulnerable]
+type = NotHitBy
+trigger1 = 1
+value = SCA, NA, NP, SA, SP, NT, ST
+time = 1
+
+[State 3100, Punch sound]
+type = PlaySnd
+trigger1 = AnimElem = 5
+value = 0, 2
+
+;The punch is anim element 5 (sprite 3100,4 - arm extended)
+[State 3100, Punch hit]
+type = HitDef
+trigger1 = AnimElem = 5
+attr = S, HA
+animtype  = Medium
+damage    = 30, 3
+getpower  = 0
+priority  = 5
+guardflag = MA
+hitflag   = MAF
+pausetime = 8,8
+sparkno = 1
+sparkxy = -40,-240
+hitsound   = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime  = 14
+ground.velocity = -4
+guard.velocity = -4
+air.velocity = -4,-8
+forcenofall = 1
+
+[State 3100, To tornado]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 3110
+
+;------------------
+; Tornado - 4 seconds of continuous damage
+[Statedef 3110]
+type    = S
+movetype= A
+physics = N
+juggle  = 0
+velset = 0,0
+anim = 3110
+ctrl = 0
+sprpriority = 2
+
+[State 3110, Invulnerable]
+type = NotHitBy
+trigger1 = 1
+value = SCA, NA, NP, SA, SP, NT, ST
+time = 1
+
+;Straight line: always moving forward in the direction the opponent was
+;when the tornado started (TUNE: speed = 15). It never stops or turns.
+[State 3110, Move forward]
+type = VelSet
+trigger1 = 1
+x = 15
+y = 0
+
+[State 3110, Wind sound]
+type = PlaySnd
+trigger1 = Time % 20 = 0
+value = 0, 3
+
+;Repeated hit (TUNE: every 6 ticks, damage 7 -> up to 40 hits = ~280 damage)
+[State 3110, Continuous hit]
+type = HitDef
+trigger1 = Time % 6 = 0
+attr = S, HA
+animtype  = Light
+damage    = 7, 1
+getpower  = 0
+priority  = 5
+guardflag = MA
+hitflag   = MAF
+pausetime = 0,0
+sparkno = 0
+sparkxy = 0,-200
+hitsound   = 5,0
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime  = 10
+ground.velocity = 0
+guard.slidetime = 10
+guard.hittime   = 10
+guard.velocity  = 0
+air.velocity = 0,-4
+airguard.velocity = 0,-2
+air.hittime = 10
+air.juggle = 0
+p2facing = 1
+forcenofall = 1
+
+;TUNE: 240 ticks = 4 seconds. Also ends early if the opponent is KO'd.
+[State 3110, End]
+type = ChangeState
+trigger1 = Time >= 240
+trigger2 = P2Life <= 0
+value = 3120
+
+;------------------
+; Tornado ending - finishing hit that knocks the opponent down
+[Statedef 3120]
+type    = S
+movetype= A
+physics = S
+juggle  = 4
+velset = 0,0
+anim = 3120
+ctrl = 0
+sprpriority = 2
+
+[State 3120, Sound]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0, 2
+
+[State 3120, Finisher]
+type = HitDef
+trigger1 = Time = 0
+attr = S, HA
+animtype  = Hard
+damage    = 60, 6
+getpower  = 0
+priority  = 5
+guardflag = MA
+hitflag   = MAF
+pausetime = 12,12
+sparkno = 1
+sparkxy = -40,-240
+hitsound   = 5,4
+guardsound = 6,0
+ground.type = Low
+ground.slidetime = 20
+ground.hittime  = 20
+ground.velocity = -18,-16
+guard.velocity = -20
+air.velocity = -18,-16
+airguard.velocity = -12,-8
+fall = 1
+fall.animtype = Hard
+
+[State 3120, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+
+;---------------------------------------------------------------------------
 ; Override common states (use same number to override) :
 ;---------------------------------------------------------------------------
 

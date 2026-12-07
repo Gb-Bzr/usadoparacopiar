@@ -172,6 +172,12 @@ name = "SmashKFUpper"   ;Same name as above
 command = ~D, DB, B, D, DB, B, y;~F, D, DF, F, D, DF, y
 time = 20
 
+[Command]
+name = "TornadoKF"
+command = x+a
+time = 1
+buffer.time = 3
+
 ;-| Special Motions |------------------------------------------------------
 [Command]
 name = "blocking"
@@ -371,6 +377,20 @@ time = 1
 
 ; Don't remove the following line. It's required by the CMD standard.
 [Statedef -1]
+
+;---------------------------------------------------------------------------
+;Kung Fu Tornado (hyper, uses one super bar) - x+a
+[State -1, Kung Fu Tornado]
+type = ChangeState
+value = 3100
+triggerall = command = "TornadoKF"
+triggerall = power >= 1000
+triggerall = statetype != A
+trigger1 = ctrl
+trigger2 = hitdefattr = SC, NA, SA, HA
+trigger2 = stateno != [3100,3150)
+trigger2 = movecontact
+trigger3 = stateno = 1310 || stateno = 1330 ;From blocking
 
 ;===========================================================================
 ;---------------------------------------------------------------------------
